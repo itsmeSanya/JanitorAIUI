@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220">
+  <defs>
+    <linearGradient id="trayBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#220e1d"/>
+      <stop offset="60%" stop-color="#170812"/>
+      <stop offset="100%" stop-color="#0e0509"/>
+    </linearGradient>
+    <radialGradient id="saffronAura" cx="30%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#e5b567" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#e5b567" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="220" fill="url(#trayBg)"/>
+  <rect width="600" height="220" fill="url(#saffronAura)">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="3.8s" repeatCount="indefinite"/>
+  </rect>
+
+  <path d="M180 185 Q168 145 182 110 T178 40" fill="none" stroke="#fff7f2" stroke-width="1.3" stroke-opacity="0.16">
+    <animate attributeName="stroke-opacity" values="0.08;0.26;0.08" dur="4.2s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 8;0 -8;0 8" dur="4.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M430 190 Q444 150 428 112 T434 45" fill="none" stroke="#e5b567" stroke-width="1.2" stroke-opacity="0.18">
+    <animate attributeName="stroke-opacity" values="0.24;0.08;0.24" dur="4.6s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 -6;0 6;0 -6" dur="4.6s" repeatCount="indefinite"/>
+  </path>
+</svg>

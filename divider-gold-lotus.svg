@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 44" width="600" height="44">
+  <defs>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c48b3a" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#e5b567" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#c48b3a" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="lotusGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb030" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#e5b567" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#e5b567" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <line x1="20" y1="22" x2="265" y2="22" stroke="url(#goldLine)" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="335" y1="22" x2="580" y2="22" stroke="url(#goldLine)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <circle cx="300" cy="22" r="16" fill="url(#lotusGlow)">
+    <animate attributeName="r" values="12;19;12" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.45;0.95;0.45" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M300 9 C292 16, 292 28, 300 35 C308 28, 308 16, 300 9 Z" fill="#e5b567" opacity="0.85"/>
+  <path d="M284 22 C291 16, 297 18, 300 22 C297 26, 291 28, 284 22 Z" fill="#f5b4c6" opacity="0.75"/>
+  <path d="M316 22 C309 16, 303 18, 300 22 C303 26, 309 28, 316 22 Z" fill="#f5b4c6" opacity="0.75"/>
+  <circle cx="300" cy="22" r="2.5" fill="#fff7f2"/>
+</svg>

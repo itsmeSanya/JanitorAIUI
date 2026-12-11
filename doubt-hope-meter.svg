@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 56" width="640" height="56">
+  <defs>
+    <linearGradient id="doubtGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b121d"/>
+      <stop offset="100%" stop-color="#7c2d42"/>
+    </linearGradient>
+    <linearGradient id="hopeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2e5a36"/>
+      <stop offset="100%" stop-color="#7ab87a"/>
+    </linearGradient>
+    <linearGradient id="shimmerSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffe6a3" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="14" width="632" height="14" rx="7" fill="#18080d" stroke="#c48b3a" stroke-opacity="0.35" stroke-width="1"/>
+
+  <rect x="5" y="15" width="554" height="12" rx="6" fill="url(#doubtGrad)"/>
+
+  <rect x="562" y="15" width="73" height="12" rx="6" fill="url(#hopeGrad)">
+    <animate attributeName="opacity" values="0.72;1;0.72" dur="2.2s" repeatCount="indefinite"/>
+  </rect>
+
+  <rect x="-120" y="15" width="110" height="12" rx="6" fill="url(#shimmerSweep)">
+    <animate attributeName="x" values="-120;650;-120" dur="4.5s" repeatCount="indefinite"/>
+  </rect>
+
+  <text x="8" y="45" fill="#d46070" font-family="monospace" font-size="11" letter-spacing="1.2">SELF-DOUBT — 88%</text>
+  <text x="632" y="45" text-anchor="end" fill="#7ab87a" font-family="monospace" font-size="11" letter-spacing="1.2">HOPE — 12%</text>
+</svg>

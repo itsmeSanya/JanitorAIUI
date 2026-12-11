@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220">
+  <defs>
+    <linearGradient id="attireBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c0d18"/>
+      <stop offset="55%" stop-color="#1a070e"/>
+      <stop offset="100%" stop-color="#110409"/>
+    </linearGradient>
+    <linearGradient id="zariBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e5b567" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e5b567" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e5b567" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="brocadeDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.2" fill="#e5b567" opacity="0.22"/>
+      <circle cx="0" cy="0" r="0.9" fill="#f5b4c6" opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="220" fill="url(#attireBg)"/>
+  <rect width="600" height="220" fill="url(#brocadeDots)"/>
+
+  <polygon points="-140,0 -40,0 60,220 -40,220" fill="url(#zariBand)">
+    <animateTransform attributeName="transform" type="translate" values="-80 0;660 0;-80 0" dur="7s" repeatCount="indefinite"/>
+  </polygon>
+
+  <circle cx="110" cy="55" r="3" fill="#fff7f2" opacity="0.35">
+    <animate attributeName="cy" values="55;42;55" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.2;0.65;0.2" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="480" cy="165" r="3.5" fill="#e5b567" opacity="0.35">
+    <animate attributeName="cy" values="165;150;165" dur="4.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.25;0.7;0.25" dur="4.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>
