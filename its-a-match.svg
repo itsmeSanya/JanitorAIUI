@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="100%" height="auto">
+  <defs>
+    <linearGradient id="matchPinkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fd4b69"/>
+      <stop offset="55%" stop-color="#ff6b81"/>
+      <stop offset="100%" stop-color="#ff8577"/>
+    </linearGradient>
+    <linearGradient id="heartRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d5a"/>
+      <stop offset="100%" stop-color="#c81928"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g transform="translate(182, 56)" filter="url(#softGlow)">
+    <text x="0" y="0" text-anchor="middle" fill="url(#matchPinkGrad)" font-family="'Arial Black', 'Impact', system-ui, sans-serif" font-weight="900" font-size="37" letter-spacing="1.2">
+      IT'S A MATCH!
+      <animateTransform attributeName="transform" type="scale" values="0.96;1.03;0.99;1.02;0.96" keyTimes="0;0.2;0.45;0.75;1" dur="2.6s" repeatCount="indefinite"/>
+    </text>
+  </g>
+
+  <g transform="translate(356, 46)" filter="url(#softGlow)">
+    <g>
+      <path d="M0 16 C-18 3 -24 -12 -13 -20 C-6 -25 0 -18 0 -13 C0 -18 6 -25 13 -20 C24 -12 18 3 0 16 Z" fill="url(#heartRedGrad)" stroke="#12080c" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M-8 -15 C-11 -16 -14 -13 -13 -9" fill="none" stroke="#ff9aa2" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      <line x1="-15" y1="14" x2="14" y2="-15" stroke="#12080c" stroke-width="4.2" stroke-linecap="round"/>
+      <line x1="-15" y1="14" x2="14" y2="-15" stroke="#48c9e8" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="16,-17 9,-16 15,-10" fill="#48c9e8" stroke="#12080c" stroke-width="1.2" stroke-linejoin="round"/>
+      <polygon points="-17,16 -10,15 -16,9" fill="#ff758f" stroke="#12080c" stroke-width="1.2" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="rotate" values="-6;7;-4;6;-6" keyTimes="0;0.28;0.55;0.82;1" dur="2.4s" repeatCount="indefinite"/>
+    </g>
+  </g>
+</svg>
