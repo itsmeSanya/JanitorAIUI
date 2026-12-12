@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 12" width="400" height="12" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d46b77"/>
+      <stop offset="65%" stop-color="#d6a75c"/>
+      <stop offset="100%" stop-color="#f3cf8b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="0" height="12" rx="6" fill="url(#barGrad)">
+    <animate attributeName="width" values="0;400;400;0" keyTimes="0;0.28;0.92;1" dur="5.5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
