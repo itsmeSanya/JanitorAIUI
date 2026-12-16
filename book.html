@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Diary</title>
+<style>
+body{margin:0;padding:16px;background:#140c08}
+.mx-dbook-wrap{--cv-hi:#6c4228;--cv-mid:#4a2b18;--cv-lo:#2b170c;--spine-dark:#1b0d06;--spine-mid:#381e10;--brass-hi:#d6b46c;--brass-lo:#7d5e28;--ribbon-hi:#9e2a2b;--ribbon-lo:#5c1416;--pg-paper:#f5ebd2;--pg-deckle:#ead9b5;--pg-line:rgba(104,74,44,.17);--pg-ink:#2a1d12;--pg-muted:#6c5239;--pg-accent:#5e2716;font-family:'Noto Sans Devanagari','Georgia',serif;max-width:440px;margin:1.5rem auto}
+.mx-dbook-wrap *{box-sizing:border-box}
+.mx-dc-anchor{display:none}
+.mx-dc-stage{position:relative;min-height:244px;perspective:1700px;background-color:var(--cv-mid);background-image:linear-gradient(155deg,var(--cv-hi) 0%,var(--cv-mid) 52%,var(--cv-lo) 100%);padding:7px 9px 7px 0;overflow:hidden;box-shadow:inset -2px 0 0 rgba(214,180,108,.22),inset 0 1px 0 rgba(255,225,180,.14)}
+.mx-dc-ribbon{position:absolute;top:0;left:26px;width:10px;height:64px;background:linear-gradient(90deg,var(--ribbon-lo) 0%,var(--ribbon-hi) 48%,var(--ribbon-lo) 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:1px 3px 6px rgba(0,0,0,.45);pointer-events:none;z-index:9;transform:translateX(0px);transition:transform 3.6s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+#mxDC-p1:target ~ .mx-dc-stage .mx-dc-ribbon{transform:translateX(0px)}
+#mxDC-p2:target ~ .mx-dc-stage .mx-dc-ribbon{transform:translateX(calc((100% - 48px) / 5 * 1))}
+#mxDC-p3:target ~ .mx-dc-stage .mx-dc-ribbon{transform:translateX(calc((100% - 48px) / 5 * 2))}
+#mxDC-p4:target ~ .mx-dc-stage .mx-dc-ribbon{transform:translateX(calc((100% - 48px) / 5 * 3))}
+#mxDC-p5:target ~ .mx-dc-stage .mx-dc-ribbon{transform:translateX(calc((100% - 48px) / 5 * 4));opacity:.78}
+.mx-dc-leaf{position:absolute;top:7px;right:9px;bottom:7px;left:0;transform-style:preserve-3d;transform-origin:left center;transform:rotateY(0deg);transition:transform 3.6s cubic-bezier(.22,1,.36,1),opacity .6s ease;pointer-events:none}
+.mx-dc-cover-leaf{top:0;right:0;bottom:0;left:0;z-index:6}
+.mx-dc-s1{z-index:5}
+.mx-dc-s2{z-index:4}
+.mx-dc-s3{z-index:3}
+.mx-dc-s4{z-index:2}
+.mx-dc-s5{z-index:1}
+#mxDC-p1:target ~ .mx-dc-stage .mx-dc-cover-leaf,#mxDC-p2:target ~ .mx-dc-stage .mx-dc-cover-leaf,#mxDC-p3:target ~ .mx-dc-stage .mx-dc-cover-leaf,#mxDC-p4:target ~ .mx-dc-stage .mx-dc-cover-leaf,#mxDC-p5:target ~ .mx-dc-stage .mx-dc-cover-leaf{transform:rotateY(-180deg)}
+#mxDC-p2:target ~ .mx-dc-stage .mx-dc-s1,#mxDC-p3:target ~ .mx-dc-stage .mx-dc-s1,#mxDC-p4:target ~ .mx-dc-stage .mx-dc-s1,#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s1{transform:rotateY(-180deg)}
+#mxDC-p3:target ~ .mx-dc-stage .mx-dc-s2,#mxDC-p4:target ~ .mx-dc-stage .mx-dc-s2,#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s2{transform:rotateY(-180deg)}
+#mxDC-p4:target ~ .mx-dc-stage .mx-dc-s3,#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s3{transform:rotateY(-180deg)}
+#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s4{transform:rotateY(-180deg)}
+#mxDC-p5:target ~ .mx-dc-stage .mx-dc-cover-leaf,#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s1,#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s2,#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s3,#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s4{opacity:0}
+.mx-dc-face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;text-decoration:none;pointer-events:auto}
+.mx-dc-cover-front{position:relative;padding:1.25rem 1.85rem 1.25rem 1.75rem;background-color:var(--cv-mid);background-image:radial-gradient(circle at 50% 42%,rgba(255,222,178,.14),transparent 58%),linear-gradient(155deg,var(--cv-hi) 0%,var(--cv-mid) 54%,var(--cv-lo) 100%);color:var(--pg-paper);box-shadow:inset 22px 0 26px -10px rgba(10,3,1,.82),inset 26px 0 2px -24px rgba(214,180,108,.22),inset -10px 0 18px -12px rgba(15,6,2,.65)}
+.mx-dc-stitch{position:absolute;top:10px;bottom:10px;left:20px;width:2px;border-left:2px dashed rgba(214,180,108,.42);pointer-events:none}
+.mx-dc-guard{position:absolute;width:16px;height:16px;border-color:var(--brass-hi);border-style:solid;opacity:.85;pointer-events:none}
+.mx-dc-guard-tr{top:4px;right:4px;border-width:2px 2px 0 0}
+.mx-dc-guard-br{bottom:4px;right:4px;border-width:0 2px 2px 0}
+.mx-dc-cover-frame{position:relative;border:2px solid rgba(214,180,108,.48);padding:1.05rem 1.1rem;min-height:100%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 50% 48%,rgba(214,180,108,.09),rgba(28,12,5,.24))}
+.mx-dc-clasp{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:16px;height:38px;background:linear-gradient(180deg,var(--brass-hi) 0%,var(--brass-lo) 52%,var(--brass-hi) 100%);box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,240,200,.35)}
+.mx-dc-cover-tag{font-size:.7rem;letter-spacing:.14em;color:var(--brass-hi);margin-bottom:.4rem}
+.mx-dc-cover-title{margin:0 0 .38rem;font-size:1.22rem;line-height:1.35;color:var(--pg-paper);font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.mx-dc-cover-sub{margin:0;font-size:.87rem;line-height:1.55;color:rgba(245,235,210,.9)}
+.mx-dc-cover-cta{margin-top:.72rem;font-size:.73rem;color:var(--brass-hi);letter-spacing:.04em}
+.mx-dc-page-front{padding:1.2rem 1.3rem 1.2rem 1.65rem;background-color:var(--pg-paper);background-image:linear-gradient(to right,rgba(42,24,10,.34) 0px,rgba(72,44,20,.14) 10px,rgba(120,86,52,.07) 20px,transparent 34px),radial-gradient(circle at 88% 14%,rgba(162,116,64,.14),transparent 36%),repeating-linear-gradient(to bottom,transparent 0px,transparent 27px,var(--pg-line) 28px);color:var(--pg-ink);box-shadow:inset 18px 0 22px -12px rgba(35,19,8,.46),inset 20px 0 0 -18px rgba(68,42,20,.28),inset -8px 0 14px -12px rgba(48,30,14,.18)}
+.mx-dc-s1 .mx-dc-page-front{box-shadow:inset 18px 0 22px -12px rgba(35,19,8,.46),inset 20px 0 0 -18px rgba(68,42,20,.28),2px 2px 0 var(--pg-deckle),4px 4px 0 #d8c298,6px 6px 0 var(--pg-deckle),8px 8px 0 rgba(176,148,102,.65)}
+.mx-dc-s2 .mx-dc-page-front{box-shadow:inset 18px 0 22px -12px rgba(35,19,8,.46),inset 20px 0 0 -18px rgba(68,42,20,.28),2px 2px 0 var(--pg-deckle),4px 4px 0 #d8c298,6px 6px 0 rgba(176,148,102,.6)}
+.mx-dc-s3 .mx-dc-page-front{box-shadow:inset 18px 0 22px -12px rgba(35,19,8,.46),inset 20px 0 0 -18px rgba(68,42,20,.28),2px 2px 0 var(--pg-deckle),4px 4px 0 rgba(176,148,102,.55)}
+.mx-dc-s4 .mx-dc-page-front{box-shadow:inset 18px 0 22px -12px rgba(35,19,8,.46),inset 20px 0 0 -18px rgba(68,42,20,.28),2px 2px 0 rgba(176,148,102,.5)}
+#mxDC-p5:target ~ .mx-dc-stage .mx-dc-s5 .mx-dc-page-front{box-shadow:inset 18px 0 22px -12px rgba(35,19,8,.46),inset 20px 0 0 -18px rgba(68,42,20,.28),inset -8px 0 14px -12px rgba(48,30,14,.18)}
+.mx-dc-back{background-color:var(--pg-deckle);background-image:repeating-linear-gradient(to bottom,transparent 0px,transparent 27px,var(--pg-line) 28px);transform:rotateY(180deg);box-shadow:inset -16px 0 20px -14px rgba(48,30,14,.3)}
+.mx-dc-date{font-size:.72rem;color:var(--pg-accent);letter-spacing:.06em;margin-bottom:.32rem}
+.mx-dc-heading{margin:0 0 .42rem;font-size:1.12rem;line-height:1.35;color:var(--pg-ink);font-weight:700}
+.mx-dc-text{margin:.25rem 0;font-size:.9rem;line-height:1.65;color:var(--pg-ink)}
+.mx-dc-turn{margin-top:.65rem;font-size:.72rem;color:var(--pg-muted);font-style:italic}
+</style>
+</head>
+<body>
+<div class="mx-dbook-wrap">
+<span id="mxDC-cover" class="mx-dc-anchor"></span>
+<span id="mxDC-p1" class="mx-dc-anchor"></span>
+<span id="mxDC-p2" class="mx-dc-anchor"></span>
+<span id="mxDC-p3" class="mx-dc-anchor"></span>
+<span id="mxDC-p4" class="mx-dc-anchor"></span>
+<span id="mxDC-p5" class="mx-dc-anchor"></span>
+<div class="mx-dc-stage">
+<span class="mx-dc-ribbon"></span>
+<div class="mx-dc-leaf mx-dc-cover-leaf">
+<a href="#mxDC-p1" class="mx-dc-face mx-dc-cover-front">
+<span class="mx-dc-stitch"></span>
+<span class="mx-dc-guard mx-dc-guard-tr"></span>
+<span class="mx-dc-guard mx-dc-guard-br"></span>
+<div class="mx-dc-cover-frame">
+<span class="mx-dc-cover-tag">हस्तनिर्मित चमड़े की डायरी</span>
+<h3 class="mx-dc-cover-title">रेत, रात और अधूरी चिट्ठियाँ</h3>
+<p class="mx-dc-cover-sub">सफ़र की धूल, मद्धम पीली रोशनी और उन पन्नों की यादें जो धीरे-धीरे खुलते हैं।</p>
+<span class="mx-dc-cover-cta">पन्ने खोलने के लिए टैप करें →</span>
+</div>
+<span class="mx-dc-clasp"></span>
+</a>
+<span class="mx-dc-face mx-dc-back"></span>
+</div>
+<div class="mx-dc-leaf mx-dc-s1">
+<a href="#mxDC-p2" class="mx-dc-face mx-dc-page-front">
+<span class="mx-dc-date">पन्ना 01 · देर रात</span>
+<h4 class="mx-dc-heading">आधा खुला दरवाज़ा</h4>
+<p class="mx-dc-text">मद्धम पीली बत्ती, चूड़ियों की हल्की खनक और देर रात का शांत इंतज़ार।</p>
+<span class="mx-dc-turn">पन्ना 2 पलटने के लिए टैप करें</span>
+</a>
+<span class="mx-dc-face mx-dc-back"></span>
+</div>
+<div class="mx-dc-leaf mx-dc-s2">
+<a href="#mxDC-p3" class="mx-dc-face mx-dc-page-front">
+<span class="mx-dc-date">पन्ना 02 · पहला संवाद</span>
+<h4 class="mx-dc-heading">मीनाक्षी का स्वागत</h4>
+<p class="mx-dc-text">"आ गया तू? थका होगा... पहले बैठ, फिर बात करेंगे।"</p>
+<span class="mx-dc-turn">पन्ना 3 पलटने के लिए टैप करें</span>
+</a>
+<span class="mx-dc-face mx-dc-back"></span>
+</div>
+<div class="mx-dc-leaf mx-dc-s3">
+<a href="#mxDC-p4" class="mx-dc-face mx-dc-page-front">
+<span class="mx-dc-date">पन्ना 03 · बरसात</span>
+<h4 class="mx-dc-heading">बरसाती छज्जा और चाय</h4>
+<p class="mx-dc-text">बाहर हल्की फुहार, भीतर गरम चाय की भाप और बिना जल्दबाज़ी के पल।</p>
+<span class="mx-dc-turn">पन्ना 4 पलटने के लिए टैप करें</span>
+</a>
+<span class="mx-dc-face mx-dc-back"></span>
+</div>
+<div class="mx-dc-leaf mx-dc-s4">
+<a href="#mxDC-p5" class="mx-dc-face mx-dc-page-front">
+<span class="mx-dc-date">पन्ना 04 · निकटता</span>
+<h4 class="mx-dc-heading">अनकही बातें</h4>
+<p class="mx-dc-text">नज़रें मिलती हैं, पुरानी यादों का सिरा खुलता है और सन्नाटा मुलायम पड़ जाता है।</p>
+<span class="mx-dc-turn">पन्ना 5 पलटने के लिए टैप करें</span>
+</a>
+<span class="mx-dc-face mx-dc-back"></span>
+</div>
+<div class="mx-dc-leaf mx-dc-s5">
+<a href="#mxDC-cover" class="mx-dc-face mx-dc-page-front">
+<span class="mx-dc-date">पन्ना 05 · विराम</span>
+<h4 class="mx-dc-heading">दरवाज़ा भिड़ता है</h4>
+<p class="mx-dc-text">कहानी का एक अध्याय थमता है, और अगला दृश्य आपके कदम से शुरू होता है।</p>
+<span class="mx-dc-turn">आवरण पर लौटने के लिए टैप करें</span>
+</a>
+<span class="mx-dc-face mx-dc-back"></span>
+</div>
+</div>
+</div>
+</body>
+</html>
